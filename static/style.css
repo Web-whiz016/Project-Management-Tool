@@ -1,0 +1,263 @@
+/* Core Layout & Theme Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* Common UI Elements */
+.navbar {
+    background-color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-primary:hover { background-color: #0056b3; }
+
+.btn-secondary {
+    background-color: #e9ecef;
+    color: #495057;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none; /* Keeps links styled as clean buttons */
+    display: inline-block;
+}
+
+/* Auth Page layout */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.auth-box {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+.form-group {
+    margin-bottom: 1.25rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-container { padding: 2rem; }
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* FIXED: Re-architected with flexbox to completely stop button overlays */
+.project-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 6px;
+    border: 1px solid #e3e6ea;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.project-card h3 {
+    margin-bottom: 0.5rem;
+}
+.project-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    flex-grow: 1; /* Automatically cushions variable text heights */
+}
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f1f3f5;
+    padding-top: 1rem;
+}
+
+/* Kanban Board Layout */
+.board-layout {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    overflow-x: auto;
+    align-items: flex-start;
+}
+.board-column {
+    background-color: #ebecf0;
+    width: 320px;
+    min-width: 320px;
+    border-radius: 6px;
+    padding: 1rem;
+}
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+}
+.task-count {
+    background: #dfe1e6;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+.task-list {
+    min-height: 50px;
+}
+.task-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 0.75rem;
+}
+.task-card h4 {
+    margin: 0.5rem 0;
+}
+.task-card p {
+    font-size: 0.9rem;
+    color: #5e6c84;
+    margin-bottom: 0.75rem;
+}
+.task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}
+.view-task-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+.view-task-link:hover { text-decoration: underline; }
+
+.add-task-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0.5rem;
+    text-align: left;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #5e6c84;
+    font-weight: 500;
+}
+.add-task-btn:hover { 
+    background: rgba(9, 30, 66, 0.08); /* Removed the # symbol */
+    color: #172b4d; 
+}
+
+/* Priority Tags */
+.priority-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+.priority-tag.high { background: #ffe2e2; color: #d9534f; }
+.priority-tag.medium { background: #fff3cd; color: #856404; }
+.priority-tag.low { background: #dbf2e3; color: #28a745; } /* ADDED: Styled low tag column context */
+
+/* Real-Time Comments Window */
+.task-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+.comments-stream {
+    background: white;
+    border-radius: 6px;
+    padding: 1rem;
+    height: 350px;
+    overflow-y: auto;
+    border: 1px solid #e3e6ea;
+    margin-bottom: 1rem;
+}
+.comment-bubble {
+    background: #f1f3f5;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    max-width: 85%;
+}
+.comment-bubble.user-owned {
+    background: #e7f5ff;
+    margin-left: auto;
+}
+.comment-meta { font-size: 0.8rem; color: #6c757d; margin-bottom: 0.25rem; }
+
+/* Modals styles */
+.modal {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.5);
+    display: none; 
+    justify-content: center; align-items: center;
+    z-index: 1000; /* Ensures popups float over headers */
+}
+.modal.active { display: flex; }
+.modal-content { background: white; padding: 2rem; border-radius: 6px; width: 450px; }
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+.btn-close {
+    background: #f4f5f7;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+}

@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects Dashboard</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">    
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">CollaborateHQ</div>
+        <div class="user-profile">
+            <span>{{ request.user.username }}</span>
+            <a href="{% url 'logout' %}" class="logout-link">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Group Projects</h1>
+            <button class="btn-primary" id="openProjectModal">+ Create Project</button>
+        </div>
+
+        <div class="project-grid">
+            {% for project in projects %}
+                <div class="project-card">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|default:"No description provided." }}</p>
+                    <div class="project-footer">
+                        <span class="members-count">👥 {{ project.members.count }} Members</span>
+                        <a href="{% url 'board' %}?project_id={{ project.id }}" class="btn-secondary">View Board</a>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="project-card" style="grid-column: 1 / -1; text-align: center; padding: 40px; border-style: dashed;">
+                    <h3>No Workspace Projects Yet</h3>
+                    <p>Click the button above to launch your first collaborative project space!</p>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <h2>Create New Group Project</h2>
+            <form action="" method="POST">
+                {% csrf_token %} <div class="form-group">
+                    <label for="projName">Project Name</label>
+                    <input type="text" id="projName" name="title" required placeholder="e.g., Mobile App Build">
+                </div>
+                <div class="form-group">
+                    <label for="projDesc">Description</label>
+                    <textarea id="projDesc" name="description" rows="3" placeholder="Brief outline of project scope"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-close" id="closeModal">Cancel</button>
+                    <button type="submit" class="btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

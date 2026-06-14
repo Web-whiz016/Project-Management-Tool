@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Board - {{ project.title }}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'dashboard' %}" class="back-link">← Dashboards</a>
+            <h2>{{ project.title }}</h2>
+        </div>
+        <div class="notification-badge" id="wsNotification">
+            🟢 Real-time Connected
+        </div>
+    </header>
+
+    <div class="board-layout">
+        
+        <div class="board-column">
+            <div class="column-header">
+                <h3>To Do</h3>
+                <span class="task-count">{{ todo_tasks.count }}</span>
+            </div>
+            <div class="task-list" id="todo-tasks">
+                {% for task in todo_tasks %}
+                    <div class="task-card">
+                        <span class="priority-tag {{ task.priority|lower }}">{{ task.priority }}</span>
+                        <h4>{{ task.title }}</h4>
+                        <p>{{ task.description|default:"No description provided." }}</p>
+                        <div class="task-footer">
+                            <span class="assignee">
+                                👤 {% if task.assigned_to %}{{ task.assigned_to.username }}{% else %}Unassigned{% endif %}
+                            </span>
+                            <a href="{% url 'task_details' %}?task_id={{ task.id }}" class="view-task-link">View Details</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div style="text-align: center; color: #888; font-size: 14px; padding: 20px;">No tasks here.</div>
+                {% endfor %}
+            </div>
+            <button class="add-task-btn">+ Add Task</button>
+        </div>
+
+        <div class="board-column">
+            <div class="column-header">
+                <h3>In Progress</h3>
+                <span class="task-count">{{ inprogress_tasks.count }}</span>
+            </div>
+            <div class="task-list" id="progress-tasks">
+                {% for task in inprogress_tasks %}
+                    <div class="task-card">
+                        <span class="priority-tag {{ task.priority|lower }}">{{ task.priority }}</span>
+                        <h4>{{ task.title }}</h4>
+                        <p>{{ task.description|default:"No description provided." }}</p>
+                        <div class="task-footer">
+                            <span class="assignee">
+                                👤 {% if task.assigned_to %}Assigned: {{ task.assigned_to.username }}{% else %}Unassigned{% endif %}
+                            </span>
+                            <a href="{% url 'task_details' %}?task_id={{ task.id }}" class="view-task-link">View Details</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div style="text-align: center; color: #888; font-size: 14px; padding: 20px;">No tasks here.</div>
+                {% endfor %}
+            </div>
+            <button class="add-task-btn">+ Add Task</button>
+        </div>
+
+        <div class="board-column">
+            <div class="column-header">
+                <h3>Done</h3>
+                <span class="task-count">{{ done_tasks.count }}</span>
+            </div>
+            <div class="task-list" id="done-tasks">
+                {% for task in done_tasks %}
+                    <div class="task-card">
+                        <span class="priority-tag {{ task.priority|lower }}">{{ task.priority }}</span>
+                        <h4>{{ task.title }}</h4>
+                        <p>{{ task.description|default:"No description provided." }}</p>
+                        <div class="task-footer">
+                            <span class="assignee">
+                                👤 {% if task.assigned_to %}Assigned: {{ task.assigned_to.username }}{% else %}Unassigned{% endif %}
+                            </span>
+                            <a href="{% url 'task_details' %}?task_id={{ task.id }}" class="view-task-link">View Details</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div style="text-align: center; color: #888; font-size: 14px; padding: 20px;">No tasks here.</div>
+                {% endfor %}
+            </div>
+            <button class="add-task-btn">+ Add Task</button>
+        </div>
+
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <h2>Add New Workspace Task</h2>
+            <form action="" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="taskName">Task Title</label>
+                    <input type="text" id="taskName" name="task_title" required placeholder="e.g., Fix API Authentication Bug">
+                </div>
+                <div class="form-group">
+                    <label for="taskDesc">Task Outline</label>
+                    <textarea id="taskDesc" name="task_description" rows="3" placeholder="Describe requirements..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskPriority">Urgency Priority</label>
+                    <select id="taskPriority" name="priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-close" id="closeTaskModal">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Task Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>

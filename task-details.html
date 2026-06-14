@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Overview - {{ task.title }}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="task-page-container">
+
+<header class="navbar">
+    <div class="nav-left">
+        <a href="{% url 'board' %}?project_id={{ task.project.id }}" class="back-link">← Back to Board</a>
+        <h1>Task: {{ task.title }}</h1>
+    </div>
+    <div class="user-profile" style="display: none;">
+        <span>{{ request.user.username }}</span>
+    </div>
+    <div class="notification-badge" id="wsNotification">
+        🟢 Real-time Connected
+    </div>
+</header>
+        <div class="task-details-grid">
+            <section class="task-meta-box">
+                <h3>Task Details</h3>
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="assignUser">Assign Team Member</label>
+                        <select id="assignUser" name="assigned_to">
+                            <option value="">Unassigned</option>
+                            {% for member in task.project.members.all %}
+                                <option value="{{ member.id }}" {% if task.assigned_to.id == member.id %}selected{% endif %}>
+                                    {{ member.username }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskStatus">Board Column Status</label>
+                        <select id="taskStatus" name="status">
+                            <option value="todo" {% if task.status == 'todo' %}selected{% endif %}>To Do</option>
+                            <option value="inprogress" {% if task.status == 'inprogress' %}selected{% endif %}>In Progress</option>
+                            <option value="done" {% if task.status == 'done' %}selected{% endif %}>Done</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Save Properties</button>
+                </form>
+            </section>
+
+            <section class="comments-section">
+                <h3>Task Discussion & Stream</h3>
+                
+                <div class="comments-stream">
+                    {% for comment in comments %}
+                        <div class="comment-bubble {% if comment.author == request.user %}user-owned{% endif %}">
+                            <div class="comment-meta">
+                                <strong>{{ comment.author.username }}</strong> 
+                                <small>{{ comment.created_at|date:"M d, Y g:i A" }}</small>
+                            </div>
+                            <p>{{ comment.text }}</p>
+                        </div>
+                    {% empty %}
+                        <div class="no-comments-fallback" style="text-align: center; color: #888; padding: 20px; font-size: 14px;">
+                            No discussion updates posted yet.
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="comment-input-area">
+                    <form id="commentForm">
+                        <textarea placeholder="Write an update or drop feedback... Use Shift+Enter for new line" required></textarea>
+                        <button type="submit" class="btn-secondary">Send Comment</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{% static 'script.js' %}"></script>
+     
+</body>
+</html>
